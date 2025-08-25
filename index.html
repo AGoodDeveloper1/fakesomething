@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FakeMoneyTransfer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switch">
+      <select id="language">
+        <option value="en">English</option>
+        <option value="sr">Srpski</option>
+      </select>
+    </div>
+
+    <!-- Auth Forms -->
+    <div id="auth-section">
+      <h2 id="auth-title">Login</h2>
+
+      <input id="email" type="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="auth-btn">Login</button>
+
+      <p id="toggle-auth">Don't have an account? <a href="#" id="toggle-link">Register here</a></p>
+      <p class="error" id="auth-error"></p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-section" class="hidden">
+      <h2 id="welcome-msg"></h2>
+      <p id="balance-label"></p>
+
+      <input id="receiver-email" type="email" placeholder="Receiver Email" />
+      <input id="send-amount" type="number" min="1" placeholder="Amount" />
+      <button id="send-btn">Send Fake Money</button>
+
+      <button id="nfc-send-btn">Send via NFC (Demo)</button>
+      <button id="nfc-receive-btn">Receive via NFC (Demo)</button>
+
+      <p id="transfer-msg" class="success"></p>
+      <button id="logout-btn">Logout</button>
+    </div>
+
+    <p class="disclaimer">
+      ⚠️ This is a <strong>simulation</strong>. No real money is transferred.
+    </p>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
